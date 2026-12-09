@@ -1,509 +1,337 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PlaneTxt - A Future-Proof Way to Manage Your Life in Plaintext or Markdown</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            /* Gruvbox Dark Color Palette */
-            --bg-dark: #282828;
-            --bg-darker: #1d2021;
-            --bg-light: #3c3836;
-            --fg-primary: #ebdbb2;
-            --fg-secondary: #a89984;
-            --accent-red: #fb4934;
-            --accent-green: #b8bb26;
-            --accent-yellow: #fabd2f;
-            --accent-blue: #83a598;
-            --accent-purple: #d3869b;
-            --accent-aqua: #8ec07c;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--fg-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            background-color: var(--bg-darker);
-            padding: 2rem 0;
-            border-bottom: 2px solid var(--bg-light);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .logo img {
-            width: 48px;
-            height: 48px;
-        }
-
-        .logo h1 {
-            font-size: 1.8rem;
-            color: var(--accent-aqua);
-            font-weight: 600;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 4rem 0;
-            text-align: center;
-            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
-        }
-
-        .hero-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 2rem;
-            display: block;
-        }
-
-        .hero h2 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            color: var(--accent-yellow);
-            font-weight: 700;
-        }
-
-        .hero .subtitle {
-            font-size: 1.5rem;
-            color: var(--fg-secondary);
-            margin-bottom: 1.5rem;
-        }
-
-        .hero .tagline {
-            font-size: 1.2rem;
-            color: var(--accent-blue);
-            font-style: italic;
-            margin-bottom: 2rem;
-        }
-
-        .hero-image {
-            max-width: 100%;
-            width: 100%;
-            max-width: 900px;
-            margin: 2rem auto;
-            display: block;
-            border-radius: 12px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            background-color: var(--accent-green);
-            color: var(--bg-darker);
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-            margin-top: 1rem;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(184, 187, 38, 0.3);
-        }
-
-        .cta-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1rem;
-        }
-
-        .cta-button.secondary {
-            background-color: transparent;
-            color: var(--accent-green);
-            border: 2px solid var(--accent-green);
-        }
-
-        /* Main Content Sections */
-        section {
-            padding: 4rem 0;
-        }
-
-        section:nth-child(even) {
-            background-color: var(--bg-darker);
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            color: var(--accent-aqua);
-        }
-
-        h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            color: var(--accent-blue);
-        }
-
-        p {
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-            color: var(--fg-primary);
-        }
-
-        /* Features Grid */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .feature-card {
-            background-color: var(--bg-light);
-            padding: 2rem;
-            border-radius: 12px;
-            border: 1px solid var(--bg-light);
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent-blue);
-        }
-
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--accent-yellow);
-        }
-
-        /* Screenshots Section */
-        .screenshots {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .screenshot-item {
-            background-color: var(--bg-light);
-            padding: 1rem;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: transform 0.2s;
-        }
-
-        .screenshot-item:hover {
-            transform: scale(1.02);
-        }
-
-        .screenshot-item img {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            display: block;
-        }
-
-        /* Values List */
-        .values-list {
-            list-style: none;
-            margin: 2rem 0;
-        }
-
-        .values-list li {
-            padding: 1rem;
-            margin-bottom: 1rem;
-            background-color: var(--bg-light);
-            border-left: 4px solid var(--accent-purple);
-            border-radius: 4px;
-            font-size: 1.1rem;
-        }
-
-        /* Desktop Section */
-        .desktop-grid {
-            display: grid;
-            grid-template-columns: minmax(280px, 420px) 1fr;
-            gap: 3rem;
-            align-items: start;
-            margin-top: 2rem;
-        }
-
-        .desktop-grid img {
-            width: 100%;
-            height: auto;
-            border-radius: 12px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-        }
-
-        .code-block {
-            background-color: var(--bg-darker);
-            color: var(--accent-green);
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            font-family: 'JetBrains Mono', 'Fira Code', monospace;
-            font-size: 1rem;
-            overflow-x: auto;
-            margin: 1.5rem 0;
-        }
-
-        @media (max-width: 768px) {
-            .desktop-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Highlight Box */
-        .highlight-box {
-            background-color: var(--bg-light);
-            padding: 2rem;
-            border-radius: 12px;
-            border-left: 6px solid var(--accent-red);
-            margin: 2rem 0;
-        }
-
-        .highlight-box h3 {
-            color: var(--accent-red);
-            margin-bottom: 1rem;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--bg-darker);
-            padding: 3rem 0;
-            text-align: center;
-            border-top: 2px solid var(--bg-light);
-        }
-
-        footer p {
-            font-size: 1.2rem;
-            color: var(--accent-aqua);
-            font-weight: 600;
-        }
-
-        footer a {
-            color: var(--accent-blue);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        footer a:hover {
-            color: var(--accent-aqua);
-            text-decoration: underline;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h2 {
-                font-size: 2rem;
-            }
-
-            .hero .subtitle {
-                font-size: 1.2rem;
-            }
-
-            h2 {
-                font-size: 2rem;
-            }
-
-            .features-grid,
-            .screenshots {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlaneTxt: todo, agenda, journal and notes in plain Markdown files</title>
+  <meta name="description" content="PlaneTxt manages your todos, agenda, journal and notes in plain Markdown files, in a folder you own. No database, no account, no network access. For Android and the Linux desktop.">
+  <link rel="canonical" href="https://planetxt.rvier.fr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PlaneTxt">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://planetxt.rvier.fr/">
+  <meta property="og:title" content="PlaneTxt: todo, agenda, journal and notes in plain Markdown files">
+  <meta property="og:description" content="Manage your life in plaintext: one Markdown file per day, in a folder you own. No database, no account, no network access.">
+  <meta property="og:image" content="https://planetxt.rvier.fr/images/feature.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="PlaneTxt: the calendar, in the light and dark themes, and the Markdown editor">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#282828">
+  <link rel="icon" href="images/PlaneTxtIcon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <main>
-        <section class="hero">
-            <div class="container">
-                <img src="images/PlaneTxtIcon.png" alt="PlaneTxt Icon" class="hero-icon">
-                <h2>A Future-Proof Way to Manage Your Life in Plaintext</h2>
-                <p class="subtitle">PlaneTxt is an opinionated, lightweight Android application designed for people who want full control over their data. Now with a companion panel for your Linux desktop.</p>
-                <p class="tagline">Modern life-management, without the lock-in.</p>
-                <img src="images/feature.png" alt="PlaneTxt calendar, day view and Markdown editor" class="hero-image">
-                <div class="cta-row">
-                    <a href="https://play.google.com/store/apps/details?id=fr.rvier.planetxt" class="cta-button">Get it on Google Play</a>
-                    <a href="https://f-droid.org/packages/fr.rvier.planetxt/" class="cta-button secondary">F-Droid</a>
-                    <a href="https://github.com/brvier/PlaneTxt/releases/latest" class="cta-button secondary">APK on GitHub</a>
-                </div>
-            </div>
-        </section>
+  <a class="skip" href="#main">Skip to the content</a>
 
-        <section>
-            <div class="container">
-                <h2>Own Your Data. Shape Your Workflow.</h2>
-                <p>PlaneTxt doesn't bury your life inside a database or a proprietary format. Every part of your workflow : events, tasks, daily logs, reflections, and free-form notes : lives in plain, portable text files you can edit or process with any tool, on any device, today or decades from now.</p>
-            </div>
-        </section>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="images/PlaneTxtIcon.png" alt="" width="32" height="32">PlaneTxt</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li class="opt"><a href="#what">Features</a></li>
+          <li class="opt"><a href="#screens">Screens</a></li>
+          <li class="opt"><a href="#desktop">Desktop</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a class="hot" href="https://github.com/brvier/PlaneTxt">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-        <section>
-            <div class="container">
-                <h2>Features at a Glance</h2>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">📅</div>
-                        <h3>Agenda</h3>
-                        <p>A clean and minimal calendar view powered by structured text files. Plan your day, week, and month with formats that remain readable even outside the app.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🔔</div>
-                        <h3>Notifications</h3>
-                        <p>Get notified about upcoming events and never miss an important appointment. Reminders are generated directly from your plaintext event files, with the delay you choose.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">✔️</div>
-                        <h3>Todo</h3>
-                        <p>A flexible task manager rooted in plaintext. Check a todo with one tap, and each morning carry over the ones left open on previous days.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📔</div>
-                        <h3>Journal</h3>
-                        <p>Daily or free-form journaling in a format that is yours. Write thoughts, track habits, or keep logs : no templates forced, no data trapped.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📝</div>
-                        <h3>Notes</h3>
-                        <p>Quick capture or long-form writing, organized in folders. Share a note, archive it, or save text shared from another app as a new note. Plaintext and Markdown means powerful interoperability: edit with any editor, process with scripts, or keep long-term archives.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📱</div>
-                        <h3>Widget</h3>
-                        <p>Keep a view on your upcoming events and todos directly on your home screen. Stay organized at a glance without opening the app.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🔍</div>
-                        <h3>Search</h3>
-                        <p>Find anything across all your days and notes at once. Accents are ignored, so "cafe" finds "café".</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🗓️</div>
-                        <h3>Week Review</h3>
-                        <p>Look back on your week: the todos you finished, the ones still open or carried over, and the events you had.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🔄</div>
-                        <h3>Sync Friendly</h3>
-                        <p>Changes made on another device are detected before PlaneTxt saves, so nothing gets silently overwritten. Conflict copies left by your sync tool are flagged.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <main id="main">
+    <section class="wrap hero">
+      <div>
+        <p class="kicker">PlaneTxt · todo, agenda, journal and notes</p>
+        <h1>Manage your life in plaintext. <span>Future-proof by design.</span></h1>
+        <p class="tag">One Markdown file per day, in a folder you own. For Android and the Linux desktop.</p>
+        <p class="lead">PlaneTxt doesn't bury your life inside a database or a proprietary format. Your events, todos, daily logs and notes live in plain text files you can edit or process with any tool, on any device, today or decades from now.</p>
+        <p class="actions">
+          <a class="btn main" href="https://play.google.com/store/apps/details?id=fr.rvier.planetxt">Google Play</a>
+          <a class="btn" href="https://f-droid.org/packages/fr.rvier.planetxt/">F-Droid</a>
+          <a class="btn" href="https://github.com/brvier/PlaneTxt/releases/latest">APK on GitHub</a>
+        </p>
+        <p class="fine">Free and open source under the MIT license. No account, no server, no tracking: read the <a href="privacy.html">privacy policy</a>.</p>
+      </div>
+      <figure class="file">
+        <figcaption>Org/dailies/20260917.md</figcaption>
+        <pre><code><span class="h"># 📅 Events</span>
+- <span class="at">@09:30</span> Team standup
+- <span class="at">@12:30</span> Lunch with Marie
+- <span class="at">@15:00</span> Dentist appointment
 
-        <section>
-            <div class="container">
-                <h2>See PlaneTxt in Action</h2>
-                <div class="screenshots">
-                    <div class="screenshot-item">
-                        <img src="images/Screenshots/calendar_light.png" alt="PlaneTxt calendar with the day's events and tasks" loading="lazy">
-                    </div>
-                    <div class="screenshot-item">
-                        <img src="images/Screenshots/editor.png" alt="PlaneTxt Markdown editor for a daily file" loading="lazy">
-                    </div>
-                    <div class="screenshot-item">
-                        <img src="images/Screenshots/notes_light.png" alt="PlaneTxt notes list" loading="lazy">
-                    </div>
-                    <div class="screenshot-item">
-                        <img src="images/Screenshots/calendar_dark.png" alt="PlaneTxt calendar in the dark theme" loading="lazy">
-                    </div>
-                    <div class="screenshot-item">
-                        <img src="images/Screenshots/notes_dark.png" alt="PlaneTxt notes list in the dark theme" loading="lazy">
-                    </div>
-                    <div class="screenshot-item">
-                        <img src="images/Screenshots/settings.png" alt="PlaneTxt settings" loading="lazy">
-                    </div>
-                </div>
-            </div>
-        </section>
+<span class="h"># ✅ Todos</span>
+<span class="done">- [x] Review pull request #42</span>
+- <span class="box">[ ]</span> Book train tickets for Lyon
+- <span class="box">[ ]</span> Water the plants
 
-        <section>
-            <div class="container">
-                <h2>PlaneTxt on Your Linux Desktop</h2>
-                <div class="desktop-grid">
-                    <img src="images/Screenshots/quickshell_panel.png" alt="PlaneTxt QuickShell panel on Omarchy">
-                    <div>
-                        <p>Running <a href="https://omarchy.org" style="color: var(--accent-blue);">Omarchy</a>? PlaneTxtQuickShell replaces the clock in your bar with a PlaneTxt-powered panel: a month calendar with per-day indicators, the selected day's events, tasks and notes, quick add, todo toggling, refill, and a notes browser. Fully keyboard-driven.</p>
-                        <p>It reads and writes the exact same plaintext files as the mobile app. Sync your Org folder with Syncthing or any tool you like, and a todo checked on your phone shows up on your desktop within seconds : and vice versa.</p>
-                        <div class="code-block">omarchy plugin add https://github.com/brvier/PlaneTxtQuickShell.git</div>
-                        <p>Prefer a full window? The PlaneTxt app also runs on the Linux desktop: build it from source, as described in the README.</p>
-                        <a href="https://github.com/brvier/PlaneTxtQuickShell" class="cta-button">View on GitHub</a>
-                    </div>
-                </div>
-            </div>
-        </section>
+<span class="h"># 📝 Logs</span>
+Morning run along the river, 6 km in 32 minutes.
 
-        <section>
-            <div class="container">
-                <h2>Your Sync. Your Choice.</h2>
-                <div class="highlight-box">
-                    <h3>No online account. No servers. No hidden services.</h3>
-                    <p>PlaneTxt deliberately avoids built-in sync. Why? Because you should choose how and where your data moves.</p>
-                    <p>Use Nextcloud, Dropbox, Syncthing, Git, local backups, or any method you trust. PlaneTxt works harmoniously with your existing syncing tools : without interfering or imposing.</p>
-                    <p>When a file changed elsewhere since PlaneTxt read it, you choose which version to keep, or keep both. Conflict copies left by Syncthing, Nextcloud or Dropbox are flagged so you can merge them.</p>
-                </div>
-            </div>
-        </section>
+<span class="h"># 🗒️ Notes</span>
+Idea: one Markdown file per day, synced with Syncthing, readable forever.<span class="caret" aria-hidden="true"></span></code></pre>
+      </figure>
+    </section>
 
-        <section>
-            <div class="container">
-                <h2>Future-Proof by Design</h2>
-                <p>Markdown is the ultimate format for digital longevity. No matter how apps evolve, how platforms change, or how companies come and go, your data remains accessible.</p>
-                <p>With PlaneTxt, your productivity tools won't age : because plaintext never does.</p>
-            </div>
-        </section>
-
-        <section>
-            <div class="container">
-                <h2>Free and Open Source</h2>
-                <p>PlaneTxt's source code is now open, released under the MIT license. Read it, audit it, patch it, fork it: an app you trust with your life's data should have nothing to hide.</p>
-                <div class="code-block">git clone https://github.com/brvier/PlaneTxt.git</div>
-                <a href="https://github.com/brvier/PlaneTxt" class="cta-button">Source Code on GitHub</a>
-            </div>
-        </section>
-
-        <section>
-            <div class="container">
-                <h2>Take Back Control of Your Digital Life</h2>
-                <p>PlaneTxt gives you a calm, stable, private space to think, plan, and create : without subscriptions, without cloud lock-in, and without losing the freedom to shape your workflow.</p>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>PlaneTxt, manage your life in plaintext ! by <a href="https://rvier.fr/">Benoît HERVIER</a></p>
-            <p style="margin-top: 1rem; font-size: 1rem;"><a href="https://github.com/brvier/PlaneTxt">Source Code (MIT)</a> · <a href="privacy.html">Privacy Policy</a></p>
+    <section class="wrap show" aria-label="Screenshots">
+      <figure>
+        <div class="trio">
+          <img class="phone" src="images/Screenshots/calendar_light.png" alt="The calendar, with the events and todos of September 17 below it" width="1134" height="2268">
+          <img class="phone mid" src="images/Screenshots/calendar_dark.png" alt="The same calendar in the dark theme" width="1134" height="2268">
+          <img class="phone" src="images/Screenshots/editor.png" alt="The editor, showing the day's Markdown file as it is" width="1134" height="2268">
         </div>
-    </footer>
+        <figcaption>The day's file in the calendar, in the light and dark themes, and in the editor, as it is on disk.</figcaption>
+      </figure>
+    </section>
+
+    <section class="band alt" id="what" aria-labelledby="what-h">
+      <div class="wrap">
+        <h2 class="sec-h" id="what-h"><span class="mark" aria-hidden="true">#</span>What it does</h2>
+        <p class="sec-p">Everything a day holds, in one file you can read without the app.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Agenda</h3>
+            <p>A month calendar with the events and todos of the selected day below it. Days with content show colored markers.</p>
+            <p class="fact">- @09:30 Team standup</p>
+          </article>
+          <article class="card">
+            <h3>Reminders</h3>
+            <p>A notification before each event: one hour by default, adjustable or off. Tapping it opens its day. Everything happens on the device.</p>
+            <p class="fact">local notifications · no server</p>
+          </article>
+          <article class="card">
+            <h3>Todos</h3>
+            <p>Tap a todo to check it. Each morning, PlaneTxt offers to carry over the todos left undone; you can also move or copy them from any previous day.</p>
+            <p class="fact">- [ ] open · - [x] done</p>
+          </article>
+          <article class="card">
+            <h3>Journal</h3>
+            <p>Logs and notes for the day, in the same file. Write thoughts, track habits or keep logs: no template forced, no data trapped.</p>
+            <p class="fact"># 📝 Logs · # 🗒️ Notes</p>
+          </article>
+          <article class="card">
+            <h3>Notes</h3>
+            <p>Quick capture or long-form writing, in folders you can fold. Share a note, archive it, or save text shared from another app as a new note.</p>
+            <p class="fact">notes/Work/project.md</p>
+          </article>
+          <article class="card">
+            <h3>Rendered Markdown</h3>
+            <p>Events, todos, logs and notes show their Markdown rendered: bold, lists, and links that open in your browser.</p>
+            <p class="fact">**bold** · [links](https://…)</p>
+          </article>
+          <article class="card">
+            <h3>Search</h3>
+            <p>Find any day or note at once, ignoring case and accents: "cafe" finds "café".</p>
+            <p class="fact">days · notes · accents ignored</p>
+          </article>
+          <article class="card">
+            <h3>Week review</h3>
+            <p>Look back on your week: the todos you finished, the ones still open or carried over again and again, and the events you had.</p>
+            <p class="fact">done · open · carried over</p>
+          </article>
+          <article class="card">
+            <h3>Widget</h3>
+            <p>Today's events and todos on your Android home screen, at a glance, without opening the app.</p>
+            <p class="fact">light · dark · transparency</p>
+          </article>
+          <article class="card">
+            <h3>Share and import</h3>
+            <p>Share an .ics file to PlaneTxt to merge its events into the right days. Any other text becomes a todo, an event or a log of today, or a new note.</p>
+            <p class="fact">.ics · share sheet</p>
+          </article>
+          <article class="card">
+            <h3>Your language</h3>
+            <p>The interface follows the device's language, in English or French. Lines in Persian, Arabic or Hebrew read right to left, even mixed with English.</p>
+            <p class="fact">English · Français · RTL</p>
+          </article>
+          <article class="card">
+            <h3>Sync friendly</h3>
+            <p>Files changed by another tool are picked up and never overwritten silently. A file changed on two devices shows both versions, line by line.</p>
+            <p class="fact">atomic writes · conflicts shown</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <h2 class="sec-h" id="how-h"><span class="mark" aria-hidden="true">#</span>How it works</h2>
+        <p class="sec-p">A folder, one Markdown file per day, and the sync tool you already trust.</p>
+        <ol class="steps">
+          <li>
+            <h3>A folder you own</h3>
+            <pre><code>Org/
+├── dailies/
+│   └── 20260917.md
+├── archives/
+└── notes/
+    └── Work/project.md</code></pre>
+            <p>Keep the app's own folder, or pick any folder through the system picker. No storage permission is needed.</p>
+          </li>
+          <li>
+            <h3>One file per day</h3>
+            <pre><code><span class="h"># 📅 Events</span>
+- <span class="at">@15:00</span> Dentist appointment
+<span class="h"># ✅ Todos</span>
+- <span class="box">[ ]</span> Book train tickets for Lyon</code></pre>
+            <p>A day's events, todos, logs and notes in one Markdown file. Its template, its name and its section headers are yours to change.</p>
+          </li>
+          <li>
+            <h3>Sync it your way</h3>
+            <pre><code><span class="cm"># Syncthing left a conflict copy:</span>
+20260917.md
+20260917.sync-conflict-….md</code></pre>
+            <p>PlaneTxt has no sync of its own. Use Syncthing, Nextcloud, Dropbox, Git or backups: conflict copies they leave are flagged so you can merge them.</p>
+          </li>
+        </ol>
+
+        <h3 class="sub-h">The same files, everywhere</h3>
+        <dl class="roles">
+          <div>
+            <dt>PlaneTxt on Android</dt>
+            <dd>The app, with its calendar, editor, notes, home screen widget and reminders.</dd>
+          </div>
+          <div>
+            <dt>PlaneTxt on Linux</dt>
+            <dd>The same app on the desktop, or the PlaneTxtQuickShell panel in your Omarchy bar.</dd>
+          </div>
+          <div>
+            <dt>Any text editor</dt>
+            <dd>Vim, VS Code, a script or grep: it's plain Markdown, readable however apps and platforms change.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band alt" id="screens" aria-labelledby="screens-h">
+      <div class="wrap">
+        <h2 class="sec-h" id="screens-h"><span class="mark" aria-hidden="true">#</span>Screens</h2>
+        <p class="sec-p">A calm interface, in the colors you like.</p>
+
+        <div class="row">
+          <div>
+            <p class="fact">notes/ · folders · archives/</p>
+            <h3>Notes in folders</h3>
+            <p>A searchable list of notes grouped in folders you can fold, with share, archive, rename and delete. Every note is a Markdown file of its folder.</p>
+          </div>
+          <div class="plate pair">
+            <img src="images/Screenshots/notes_light.png" alt="The notes list, grouped in folders" width="1134" height="2268" loading="lazy">
+            <img src="images/Screenshots/notes_dark.png" alt="The notes list in the dark theme" width="1134" height="2268" loading="lazy">
+          </div>
+        </div>
+
+        <div class="row flip">
+          <div>
+            <p class="fact">Gruvbox · Nord · Adwaita · Monokai · Everforest</p>
+            <h3>Make it yours</h3>
+            <p>System, light or dark mode with five color themes. Choose the storage folder, the daily template, the file name and the section headers, and when reminders come.</p>
+          </div>
+          <div class="plate pair">
+            <img src="images/Screenshots/settings.png" alt="The settings" width="1134" height="2268" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="desktop" aria-labelledby="desktop-h">
+      <div class="wrap">
+        <h2 class="sec-h" id="desktop-h"><span class="mark" aria-hidden="true">#</span>On your Linux desktop</h2>
+        <p class="sec-p">The files your phone writes, in your desktop bar.</p>
+        <div class="row">
+          <div>
+            <p class="fact">Omarchy · PlaneTxtQuickShell</p>
+            <h3>A panel in your bar</h3>
+            <p>Running <a href="https://omarchy.org">Omarchy</a>? PlaneTxtQuickShell replaces the clock in your bar with a PlaneTxt panel: a month calendar with per-day indicators, the selected day's events, todos and notes, quick add, todo toggling, refill, and a notes browser. Fully keyboard-driven.</p>
+            <p>It reads and writes the same files as the phone: sync the folder with Syncthing, and a todo checked on your phone shows up on your desktop within seconds, and the other way round.</p>
+            <pre><code><span class="pr">$ </span>omarchy plugin add https://github.com/brvier/PlaneTxtQuickShell.git</code></pre>
+            <p>Prefer a full window? The PlaneTxt app also runs on the Linux desktop: <a href="#install">build it from source</a>.</p>
+          </div>
+          <div class="plate panel">
+            <img src="images/Screenshots/quickshell_panel.png" alt="The PlaneTxtQuickShell panel in the Omarchy bar" width="700" height="976" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="rules" aria-labelledby="rules-h">
+      <div class="wrap">
+        <h2 class="sec-h" id="rules-h"><span class="mark" aria-hidden="true">#</span>Your data, your rules</h2>
+        <p class="sec-p">No online account. No servers. No hidden services.</p>
+        <ul class="rules">
+          <li>No account and no network access: the app does not even ask for the permission.</li>
+          <li>Plain Markdown files, readable with any editor, today or decades from now.</li>
+          <li>Writes are atomic, and a file changed elsewhere is never overwritten silently.</li>
+          <li>A file changed on two devices shows both versions, line by line: keep one, or both.</li>
+          <li>Conflict copies left by Syncthing, Nextcloud or Dropbox are flagged.</li>
+          <li>No storage permission: PlaneTxt only sees the folder you give it.</li>
+        </ul>
+        <p class="not"><strong>No built-in sync, on purpose.</strong> You choose how and where your data moves: Nextcloud, Dropbox, Syncthing, Git, local backups, or any method you trust. PlaneTxt works alongside them, without interfering or imposing.</p>
+      </div>
+    </section>
+
+    <section class="band" id="install" aria-labelledby="install-h">
+      <div class="wrap">
+        <h2 class="sec-h" id="install-h"><span class="mark" aria-hidden="true">#</span>Install</h2>
+        <p class="sec-p">Android and Linux are the supported platforms.</p>
+        <article class="way">
+          <div>
+            <h3>Android</h3>
+            <ul class="files">
+              <li><a href="https://play.google.com/store/apps/details?id=fr.rvier.planetxt">Google Play</a> updated by the Play Store</li>
+              <li><a href="https://f-droid.org/packages/fr.rvier.planetxt/">F-Droid</a> built from source and signed by F-Droid</li>
+              <li><a href="https://github.com/brvier/PlaneTxt/releases/latest">GitHub releases</a> APKs for arm64-v8a, armeabi-v7a and x86_64, with their checksums</li>
+            </ul>
+            <p>The F-Droid build is signed by F-Droid: it does not update a build from another source, and the other way round.</p>
+          </div>
+          <pre><code><span class="pr">$ </span>sha256sum -c SHA256SUMS.txt --ignore-missing  <span class="cm"># the APK you downloaded</span>
+<span class="pr">$ </span>adb install planetxt-v*-arm64-v8a.apk         <span class="cm"># most phones</span></code></pre>
+        </article>
+        <article class="way">
+          <div>
+            <h3>Omarchy panel</h3>
+            <p>The <a href="https://github.com/brvier/PlaneTxtQuickShell">PlaneTxtQuickShell</a> plugin, for the Omarchy bar. Point it at the folder you sync from the phone.</p>
+          </div>
+          <pre><code><span class="pr">$ </span>omarchy plugin add https://github.com/brvier/PlaneTxtQuickShell.git</code></pre>
+        </article>
+        <article class="way">
+          <div>
+            <h3>From source</h3>
+            <p>Requires the Flutter SDK (3.44 or newer) and, for Android, a JDK 17 or 21.</p>
+            <p>Desktop entries are provided in <code>planetxt.desktop</code> and <code>planetxt-portable.desktop</code>.</p>
+          </div>
+          <pre><code><span class="pr">$ </span>git clone https://github.com/brvier/PlaneTxt.git
+<span class="pr">$ </span>cd PlaneTxt
+<span class="pr">$ </span>flutter pub get
+<span class="pr">$ </span>flutter build linux                 <span class="cm"># Linux desktop</span>
+<span class="pr">$ </span>flutter build apk --split-per-abi   <span class="cm"># Android APKs</span></code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="band alt" id="source" aria-labelledby="source-h">
+      <div class="wrap">
+        <h2 class="sec-h" id="source-h"><span class="mark" aria-hidden="true">#</span>Free and open source</h2>
+        <p class="sec-p">PlaneTxt's source code is released under the MIT license. Read it, audit it, patch it, fork it: an app you trust with your life's data should have nothing to hide.</p>
+        <ul class="docs">
+          <li><a href="https://github.com/brvier/PlaneTxt/blob/master/README.md"><b>README.md</b><span>Features, file format, build</span></a></li>
+          <li><a href="https://github.com/brvier/PlaneTxt/blob/master/CHANGELOG.md"><b>CHANGELOG.md</b><span>What changed in each version</span></a></li>
+          <li><a href="https://github.com/brvier/PlaneTxt/blob/master/README.md#translations"><b>lib/l10n/</b><span>Translate PlaneTxt into your language</span></a></li>
+          <li><a href="https://github.com/brvier/PlaneTxt/issues"><b>Issues</b><span>Report a bug or suggest an idea</span></a></li>
+          <li><a href="https://github.com/brvier/PlaneTxtQuickShell"><b>PlaneTxtQuickShell</b><span>The Omarchy panel's source</span></a></li>
+          <li><a href="privacy.html"><b>privacy.html</b><span>Privacy policy: nothing leaves your device</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>PlaneTxt, manage your life in plaintext, by <a href="https://rvier.fr/">Benoît HERVIER</a></p>
+      <p><a href="https://github.com/brvier/PlaneTxt">Source code (MIT)</a> · <a href="privacy.html">Privacy policy</a></p>
+    </div>
+  </footer>
 </body>
+
 </html>

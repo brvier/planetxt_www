@@ -183,7 +183,7 @@ Idea: one Markdown file per day, synced with Syncthing, readable forever.<span c
             <pre><code><span class="cm"># Syncthing left a conflict copy:</span>
 20260917.md
 20260917.sync-conflict-….md</code></pre>
-            <p>PlaneTxt has no sync of its own. Use Syncthing, Nextcloud, Dropbox, Git or backups: conflict copies they leave are flagged so you can merge them.</p>
+            <p>PlaneTxt has no sync of its own. Use <a href="#hlekkr">Hlekkr</a>, Syncthing, Nextcloud, Dropbox, Git or backups. The conflict copies Syncthing, Nextcloud and Dropbox leave are flagged so you can merge them.</p>
           </li>
         </ol>
 
@@ -244,7 +244,7 @@ Idea: one Markdown file per day, synced with Syncthing, readable forever.<span c
             <p class="fact">Omarchy · PlaneTxtQuickShell</p>
             <h3>A panel in your bar</h3>
             <p>Running <a href="https://omarchy.org">Omarchy</a>? PlaneTxtQuickShell replaces the clock in your bar with a PlaneTxt panel: a month calendar with per-day indicators, the selected day's events, todos and notes, quick add, todo toggling, refill, and a notes browser. Fully keyboard-driven.</p>
-            <p>It reads and writes the same files as the phone: sync the folder with Syncthing, and a todo checked on your phone shows up on your desktop within seconds, and the other way round.</p>
+            <p>It reads and writes the same files as the phone: sync the folder with <a href="#hlekkr">Hlekkr</a> or Syncthing, and a todo checked on your phone shows up on your desktop within seconds, and the other way round.</p>
             <pre><code><span class="pr">$ </span>omarchy plugin add https://github.com/brvier/PlaneTxtQuickShell.git</code></pre>
             <p>Prefer a full window? The PlaneTxt app also runs on the Linux desktop: <a href="#install">build it from source</a>.</p>
           </div>
@@ -267,7 +267,19 @@ Idea: one Markdown file per day, synced with Syncthing, readable forever.<span c
           <li>Conflict copies left by Syncthing, Nextcloud or Dropbox are flagged.</li>
           <li>No storage permission: PlaneTxt only sees the folder you give it.</li>
         </ul>
-        <p class="not"><strong>No built-in sync, on purpose.</strong> You choose how and where your data moves: Nextcloud, Dropbox, Syncthing, Git, local backups, or any method you trust. PlaneTxt works alongside them, without interfering or imposing.</p>
+        <p class="not"><strong>No built-in sync, on purpose.</strong> You choose how and where your data moves: Hlekkr, Syncthing, Nextcloud, Dropbox, Git, local backups, or any method you trust. PlaneTxt works alongside them, without interfering or imposing.</p>
+        <article class="friend" id="hlekkr">
+          <img src="images/hlekkr.svg" alt="" width="88" height="88">
+          <div>
+            <p class="fact">Hlekkr · by the same author</p>
+            <h3>Sync with Hlekkr</h3>
+            <p>Looking for a sync tool? Hlekkr keeps the same folders on your Linux computers and your Android phone, from device to device, with post-quantum encryption and no server in between. Point it at your Org folder on each device: a file changed on two devices keeps both versions, and nothing is deleted without going through its trash.</p>
+            <p class="actions">
+              <a class="btn" href="https://hlekkr.rvier.fr/">hlekkr.rvier.fr</a>
+              <a class="btn" href="https://github.com/brvier/hlekkr">Source on GitHub</a>
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
